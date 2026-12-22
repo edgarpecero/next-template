@@ -1,6 +1,24 @@
 'use client';
 
+/**
+ * Index
+ *
+ * 1 Types
+ *   Brand colors a product can override.
+ *   ThemeColors             -> primary, secondary; null = the template default
+ *
+ * 2 Public functions
+ *   What the theme provider calls to build the theme.
+ *   createAppTheme(colors)  -> MUI theme with the product's brand colors
+ *
+ * 3 Constants
+ *   The template's own look: default colors and fonts.
+ *   DEFAULT_COLORS          -> brand colors used when none are given
+ *   BODY                    -> body font stack
+ */
 import { createTheme } from '@mui/material/styles';
+
+// ═══ 1 Types ═══
 
 // Brand colors of the product; a null value falls back to the template default.
 export type ThemeColors = {
@@ -8,12 +26,7 @@ export type ThemeColors = {
   secondary?: string | null;
 };
 
-const DEFAULT_COLORS = {
-  primary: '#1A7BFF',
-  secondary: '#0B2559',
-};
-
-const BODY = 'var(--font-body), system-ui, sans-serif';
+// ═══ 2 Public functions ═══
 
 export function createAppTheme(colors: ThemeColors = {}) {
   const primary = colors.primary ?? DEFAULT_COLORS.primary;
@@ -37,3 +50,12 @@ export function createAppTheme(colors: ThemeColors = {}) {
     },
   });
 }
+
+// ═══ 3 Constants ═══
+
+const DEFAULT_COLORS = {
+  primary: '#1A7BFF',
+  secondary: '#0B2559',
+};
+
+const BODY = 'var(--font-body), system-ui, sans-serif';

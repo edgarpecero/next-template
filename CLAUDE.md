@@ -34,18 +34,42 @@ Frontend created from `next-template`. How every frontend is created:
 | `src/hooks` | Hooks (`useX.ts`) |
 | `src/services` | Calls to the backend with `fetch` (`xService.ts`) |
 | `src/styles` | MUI themes |
-| `src/types` | Types + zod schemas per domain (`types/<domain>/index.ts`, type = `z.infer`) |
+| `src/types` | Types + zod schemas per domain (`types/<domain>/<domain>.ts`, type = `z.infer`) |
 | `src/proxy.ts` | Only when the app intercepts requests (auth, one domain per client) |
 | `docs/` | Project docs; the only docs folder |
 
 ## Conventions
 
-- Components: PascalCase folder and file, `index.ts` barrel per folder.
+- Components: PascalCase folder and file (`ui/Card/Card.tsx`).
+- No `index.ts` barrels: each file is named after what it holds and imported by its own path
+  (`@/components/ui/Primitives/Primitives`). `index.ts` only when a tool requires an entry point.
+- Every non-`.tsx` file opens with an index comment: numbered sections, one line under each title
+  saying what belongs there, then `name -> what` per member (schema files also list their props as
+  required / optional / with default). The body repeats each section as a `// ═══ N Title ═══`
+  banner. Example: [Theme.ts](src/styles/Theme.ts).
+- Order inside a file: types first, constants at the end.
+  - React component (`.tsx`): types → the component → its constants at the bottom (`sx`, labels,
+    maps). A constant used by 2+ files goes to a helpers file.
+  - Any other file: Types → Internal helpers → Public functions → Constants → Schemas → Styles →
+    Mocks → Exports, only the sections it needs; a file with several topics gives each topic its
+    own section in that order.
+  - A constant that another constant reads while the module loads goes above it (JS can't read a
+    `const` before its line): labels above the schema that defaults to them, tokens above the `sx`
+    built from them.
 - Imports with the `@/` alias.
 - One JSX prop per line when there are 2+ (Prettier `singleAttributePerLine`).
 - Lines of 100 characters max; split long expressions into named variables.
 - Layouts with 2+ children use MUI `Grid` (`size` prop); `Box` only wraps a single child.
-- Comments in English, one line.
+- MUI only through `src/components/ui` (ESLint `no-restricted-imports`): building blocks are re-exported
+  as they are (`ui/Primitives`); a real wrapper exists only when it adds behavior or design.
+- Porting a wrapper from qbiko_next (MUI 6): `Grid` with `size` (no `Grid2`), `sx` (no system props),
+  `slotProps` (no `InputProps`, `inputProps`, `PaperProps`), `nativeButton={false}` on a Button that renders
+  a Next `Link`.
+- Server Components by default; `'use client'` only on interactive pieces (forms, grids, clocks).
+- Styles live in the theme (`styleOverrides.root.variants`); `sx` only for layout spacing.
+- Backend JSON is parsed with zod in `src/services`; components receive typed data.
+- Repeated UI comes from data: a config map + one base component (like qbiko_next `BaseChip`).
+- Comments in English, one line; the index comment at the top of a file is the only multi-line one.
 - TypeScript strict.
 - A new dependency is named explicitly; a new pattern is flagged «Nuevo» / «Reemplaza» with its why.
 

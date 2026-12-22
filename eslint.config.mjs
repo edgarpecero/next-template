@@ -28,6 +28,29 @@ const eslintConfig = defineConfig([
       '@typescript-eslint/no-unused-expressions': 'off',
     },
   },
+  // MUI goes through src/components/ui; the theme and the providers may import it directly.
+  {
+    files: ['src/**/*.{ts,tsx}'],
+    ignores: ['src/components/ui/**', 'src/styles/**', 'src/context/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              group: [
+                '@mui/material',
+                '@mui/material/*',
+                '@mui/icons-material',
+                '@mui/icons-material/*',
+              ],
+              message: 'Import MUI through @/components/ui.',
+            },
+          ],
+        },
+      ],
+    },
+  },
   globalIgnores(['.next/**', 'out/**', 'build/**', 'next-env.d.ts', '.github/modernize/**']),
 ]);
 

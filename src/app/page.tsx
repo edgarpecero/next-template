@@ -1,6 +1,4 @@
-import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
+import { Box, Stack, Typography } from '@/components/ui/Primitives/Primitives';
 
 // Placeholder page; the first task of a new project replaces it (step 4 of the how-to).
 export default function Home() {

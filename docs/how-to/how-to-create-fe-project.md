@@ -99,6 +99,12 @@ A template is a copy at creation time: changing it does not touch existing proje
   `styleOverrides.root.variants`. `GridLegacy` is gone: use `Grid` with `size`. System props on
   `Box`, `Stack` and `Typography` are gone: use `sx`.
 - **`AGENTS.md`** is rewritten by `next dev`; keep it committed.
+- **MUI only through `src/components/ui`**: ESLint rejects `@mui/material` anywhere else (theme and
+  providers excepted). Copying a qbiko_next wrapper (MUI 6) needs the port checklist in `CLAUDE.md`.
+- **No `index.ts` barrels**: import the file itself (`@/components/ui/Primitives/Primitives`);
+  qbiko_next still uses barrels, don't copy that.
+- **Constants at the end, but JS reads top to bottom**: a constant another constant uses while the
+  module loads goes above it (labels above the schema that defaults to them).
 - **`.github/modernize/`** can appear on Windows (VS Code Copilot extension): git and ESLint ignore it.
 
 ## Reference
@@ -126,10 +132,14 @@ A template is a copy at creation time: changing it does not touch existing proje
 
 ### Structure and conventions
 
-In [CLAUDE.md](../../CLAUDE.md): one table of folders and the coding conventions.
+In [CLAUDE.md](../../CLAUDE.md): one table of folders and the coding conventions. File rules: no
+barrels, an index comment on top of every non-`.tsx` file, types first and constants at the end.
 
 ## Change Log
 
 | Date | Change |
 | --- | --- |
+| 2026-12-22 | File rules from nexum-lab-raffles: no `index.ts` barrels (`ui/Primitives/Primitives.ts`), index comment in every non-tsx file, types first / constants at the end. |
+| 2026-12-15 | Conventions: Server Components by default, styles in the theme, zod in services, config-driven presets. |
+| 2026-12-15 | MUI only through `src/components/ui`: ESLint `no-restricted-imports` + `ui/Primitives` re-exports. |
 | 2026-12-15 | Template created: Next 16.5, MUI 9.6, ESLint + Prettier, qbiko_next folders with a generic `business`, root `docs`, strict TS, `.nvmrc`, VS Code settings. |
