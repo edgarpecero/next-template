@@ -17,6 +17,7 @@ this template; the template was extracted from it).
 | Login? | Add `src/proxy.ts` with the session guard. |
 | Forms? | Add `react-hook-form` + `@hookform/resolvers` (step 5). |
 | Data fetched from the browser? | Add TanStack Query (step 5). |
+| CRUD pages? | Follow [how-to-add-module.md](how-to-add-module.md). |
 
 ## Step 1 — Create the repo (GitHub, SUPER_ADMIN)
 
@@ -69,6 +70,8 @@ The first deploy is green: the template already builds.
 | Forms | `react-hook-form`, `@hookform/resolvers` | Forms validated with the same zod schemas. |
 | Browser data | `@tanstack/react-query` | Server data fetched from Client Components, with cache. |
 | Dates | `dayjs` | The only date library; MUI X pickers have a dayjs adapter. |
+| Tables | `@mui/x-data-grid` | Only through `ui/DataTable`, which re-exports the grid types. |
+| Date inputs | `@mui/x-date-pickers` | With the dayjs adapter; the value is a `Dayjs` or `null`. |
 | UI state | `zustand` | Small global stores without context boilerplate. |
 | Long lists | `@tanstack/react-virtual` | Renders only the visible rows of thousands of items. |
 | Icons | `@mui/icons-material` | Same version as `@mui/material`. |
@@ -99,8 +102,9 @@ A template is a copy at creation time: changing it does not touch existing proje
   `styleOverrides.root.variants`. `GridLegacy` is gone: use `Grid` with `size`. System props on
   `Box`, `Stack` and `Typography` are gone: use `sx`.
 - **`AGENTS.md`** is rewritten by `next dev`; keep it committed.
-- **MUI only through `src/components/ui`**: ESLint rejects `@mui/material` anywhere else (theme and
-  providers excepted). Copying a qbiko_next wrapper (MUI 6) needs the port checklist in `CLAUDE.md`.
+- **MUI only through `src/components/ui`**: ESLint rejects `@mui/material`, `@mui/x-data-grid` and
+  `@mui/x-date-pickers` anywhere else (theme and providers excepted). Copying a qbiko_next wrapper
+  (MUI 6) needs the port checklist in `CLAUDE.md`.
 - **No `index.ts` barrels**: import the file itself (`@/components/ui/Primitives/Primitives`);
   qbiko_next still uses barrels, don't copy that.
 - **Constants at the end, but JS reads top to bottom**: a constant another constant uses while the
@@ -139,6 +143,8 @@ barrels, an index comment on top of every non-`.tsx` file, types first and const
 
 | Date | Change |
 | --- | --- |
+| 2026-12-22 | Page pattern (Container/Presentational, a default per project), input registry, porting by installed types, MUI X packages in step 5, [how-to-add-module.md](how-to-add-module.md). |
+| 2026-12-22 | Conventions: data-driven first as much as possible; SOLID for components and functions. |
 | 2026-12-22 | File rules from nexum-lab-raffles: no `index.ts` barrels (`ui/Primitives/Primitives.ts`), index comment in every non-tsx file, types first / constants at the end. |
 | 2026-12-15 | Conventions: Server Components by default, styles in the theme, zod in services, config-driven presets. |
 | 2026-12-15 | MUI only through `src/components/ui`: ESLint `no-restricted-imports` + `ui/Primitives` re-exports. |
